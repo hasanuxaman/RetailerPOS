@@ -1,46 +1,69 @@
 
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
+
 import Dashboard from "./pages/dashboard/Dashboard";
 import DemoPage from "./pages/DemoPage/DemoPage";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Product from "./pages/products/Product";
+import Login from "./pages/Auth/Login";
 
+// Public Layout
+function PublicLayout() {
+    return <Outlet />;
+}
+
+// Private Layout
+function PrivateLayout() {
+    const token = sessionStorage.getItem("accessToken");
+
+    if (!token) {
+        return <Navigate to="/" replace />;
+    }
+
+    return (
+        <div className="min-h-screen bg-slate-50 flex">
+            <Sidebar />
+
+            <div className="flex-1 min-w-0">
+                <Header />
+
+                <main className="flex-1">
+                    <Outlet />
+                </main>
+
+                <footer className="bg-white border-t border-gray-200 py-4 px-6">
+                    <p className="text-center text-sm text-gray-500">
+                        © 2026 RetailerPOS. All rights reserved.
+                    </p>
+                </footer>
+            </div>
+        </div>
+    );
+}
+
+// Main App
 function App() {
     return (
         <BrowserRouter>
-            <div className="min-h-screen bg-slate-50 flex">
-                {/* Sidebar */}
-                <Sidebar/>
-                {/* Main Content */}
-                <div className="flex-1 min-w-0">
+            <Routes>
+                {/* Public Routes */}
+                <Route element={<PublicLayout />}>
+                    <Route path="/" element={<Login />} />
+                </Route>
 
-                    {/* Header */}
-                    <Header />
+                {/* Private Routes */}
+                <Route element={<PrivateLayout />}>
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/demo" element={<DemoPage />} />
+                    <Route path="/products" element={<Product />} />
+                </Route>
 
-                    {/* Dashboard */}
-                    {/* Dynamic Page Routes */}
-                    <main className="flex-1">
-                        <Routes>
-                            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                            <Route path="/dashboard" element={<Dashboard />} />
-                            <Route path="/demo" element={<DemoPage />} />
-                            <Route path="/products" element={<Product />} />
-                            <Route path="*" element={<Dashboard />} />
-                        </Routes>
-                    </main>
-                    {/* Footer */}
-                    <footer className="bg-white border-t border-gray-200 py-4 px-6">
-                        <p className="text-center text-sm text-gray-500">
-                            &copy; 2023 Your Company. All rights reserved.
-                        </p>
-                    </footer>
-
-                </div>
-
-            </div>
+                {/* Unknown Route */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
         </BrowserRouter>
-
     );
 }
 
