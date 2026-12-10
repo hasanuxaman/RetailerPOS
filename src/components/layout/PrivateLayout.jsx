@@ -1,30 +1,28 @@
-import React, { useState } from "react";
-import { Outlet } from "react-router-dom";
-import Sidebar from "../layout/Sidebar";
-import Header from "../layout/Header";
 
+import { useState } from "react";
+import { Outlet } from "react-router-dom";
+import Sidebar from "./Sidebar";
+import Header from "./Header";
 
 function PrivateLayout() {
-        const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-        const toggleSidebar = () => {
-        setIsSidebarOpen(!isSidebarOpen);
-    };
-    const closeSidebar = () => {
-        setIsSidebarOpen(false);
+    const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+    const toggleSidebar = () => {
+        setIsSidebarCollapsed(prev => !prev);
     };
 
-     return (
-        <div className="flex min-h-screen">
+    return (
+        <div className="flex min-h-screen bg-gray-100">
             <Sidebar
-             isOpen={isSidebarOpen}
-                onClose={closeSidebar}
+                isCollapsed={isSidebarCollapsed}
             />
-             <div className="flex flex-1 flex-col">
-                <Header onMenuClick={toggleSidebar}  />
-                 <main className="flex-1 p-4">
+
+            <div className="flex min-w-0 flex-1 flex-col">
+                <Header onMenuClick={toggleSidebar} />
+
+                <main className="flex-1 p-4">
                     <Outlet />
                 </main>
-                {/* <Footer /> */}
             </div>
         </div>
     );
