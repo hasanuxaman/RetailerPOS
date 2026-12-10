@@ -54,7 +54,7 @@ function Product() {
                     title="Add Product"
                     size="max-w-2xl"
                 >
-                    <div>
+                    <div >
                         <ProductEntry />
                     </div>
                 </CommonModal>

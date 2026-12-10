@@ -15,7 +15,7 @@ function CommonModal({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
             onMouseDown={onClose}>
             <div
-                className={`w-full ${size} bg-white rounded-xl shadow-xl`}
+                className={`w-full ${size} max-h-[90vh] overflow-y-auto bg-white rounded-xl shadow-xl`}
                 onMouseDown={event => event.stopPropagation()}
             >
                 <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
@@ -34,7 +34,7 @@ function CommonModal({
 
                 </div>
 
-                <div className="p-10">
+                <div className="p-4">
                     {children}
                 </div>
             </div>
