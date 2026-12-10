@@ -11,6 +11,7 @@ import {
     RotateCcw,
     Power
 } from "lucide-react";
+import ProductEntry from "./ProductEntry";
 
 
 function Product() {
@@ -54,9 +55,7 @@ function Product() {
                     size="max-w-2xl"
                 >
                     <div>
-                        <h3 className="text-slate-700">
-                            Product Entry Form
-                        </h3>
+                        <ProductEntry />
                     </div>
                 </CommonModal>
             </div>
