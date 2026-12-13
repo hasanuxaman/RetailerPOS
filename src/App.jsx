@@ -1,46 +1,37 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-import Sidebar from "./components/layout/Sidebar";
-import Header from "./components/layout/Header";
+import Login from "./pages/Auth/Login";
 import Dashboard from "./pages/dashboard/Dashboard";
 import DemoPage from "./pages/DemoPage/DemoPage";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Product from "./pages/products/Product";
+
+import ProtectedRoute from "./routes/ProtectedRoute";
+import PrivateLayout from "./components/layout/PrivateLayout";
+import ProductEntry from "./pages/products/ProductEntry";
 
 function App() {
     return (
         <BrowserRouter>
-            <div className="min-h-screen bg-slate-50 flex">
-                {/* Sidebar */}
-                <Sidebar/>
-                {/* Main Content */}
-                <div className="flex-1 min-w-0">
+            <Routes>
 
-                    {/* Header */}
-                    <Header />
+                {/* Public Route */}
+                <Route path="/" element={<Login />} />
 
-                    {/* Dashboard */}
-                    {/* Dynamic Page Routes */}
-                    <main className="flex-1">
-                        <Routes>
-                            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                            <Route path="/dashboard" element={<Dashboard />} />
-                            <Route path="/demo" element={<DemoPage />} />
-                            <Route path="/products" element={<Product />} />
-                            <Route path="*" element={<Dashboard />} />
-                        </Routes>
-                    </main>
-                    {/* Footer */}
-                    <footer className="bg-white border-t border-gray-200 py-4 px-6">
-                        <p className="text-center text-sm text-gray-500">
-                            &copy; 2023 Your Company. All rights reserved.
-                        </p>
-                    </footer>
+                {/* Protected Routes */}
+                <Route element={<ProtectedRoute />}>
+                    <Route element={<PrivateLayout />}>
+                        <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/products" element={<Product /> } />
+                        <Route path="/products/ProductEntry" element={<ProductEntry />} />
+                        <Route path="/demo" element={<DemoPage />} />
+                    </Route>
+                </Route>
 
-                </div>
+                {/* Unknown Route */}
+                <Route path="*" element={<Navigate to="/" replace />} />
 
-            </div>
+            </Routes>
         </BrowserRouter>
-
     );
 }
 

@@ -1,72 +1,95 @@
+
 import { NavLink } from "react-router-dom";
 import {
-  LayoutDashboard,
-  FileText,
-  ShoppingCart,
-  Package,
-  Warehouse,
-  Users,
-  Truck,
-  ShoppingBag,
-  BarChart3,
-  Settings,
+    LayoutDashboard,
+    Package,
+    FileText,
+    Store
 } from "lucide-react";
 
-const menuItems = [
-  { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { path: "/demo", label: "Demo Page", icon: FileText },
-  { path: "/pos", label: "POS / Sales", icon: ShoppingCart },
-  { path: "/products", label: "Products", icon: Package },
-  { path: "/inventory", label: "Inventory", icon: Warehouse },
-  { path: "/customers", label: "Customers", icon: Users },
-  { path: "/suppliers", label: "Suppliers", icon: Truck },
-  { path: "/purchases", label: "Purchases", icon: ShoppingBag },
-  { path: "/reports", label: "Reports", icon: BarChart3 },
-  { path: "/settings", label: "Settings", icon: Settings },
-];
+function Sidebar({ isCollapsed }) {
 
-function Sidebar() {
-  return (
-    <aside className="w-64 min-h-screen bg-slate-900 text-white flex flex-col">
-      <div className="px-6 py-6 border-b border-slate-700">
-        <h1 className="text-2xl font-bold text-white">RetailerPOS</h1>
-        <p className="text-xs text-slate-400 mt-1">Retail Management System</p>
-      </div>
+    const menuItems = [
+        {
+            title: "Dashboard",
+            path: "/dashboard",
+            icon: LayoutDashboard
+        },
+        {
+            title: "Products",
+            path: "/products",
+            icon: Package
+        },
+        {
+            title: "Demo Page",
+            path: "/demo",
+            icon: FileText
+        }
+    ];
 
-      <nav className="flex-1 px-4 py-5">
-        <p className="text-xs uppercase text-slate-500 font-semibold mb-4 px-3">
-          Main Menu
-        </p>
+    return (
+        <aside
+            className={`sticky top-0 flex h-screen shrink-0 flex-col bg-gray-900 text-white transition-all duration-300 ${
+                isCollapsed ? "w-[72px]" : "w-64"
+            }`}
+        >
+            {/* Logo */}
+            <div className={`flex h-16 items-center border-b border-gray-700 ${
+                isCollapsed ? "justify-center px-2" : "px-5"
+            }`}>
+                <Store size={25} className="shrink-0 text-blue-400" />
 
-        <div className="space-y-2">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
+                {!isCollapsed && (
+                    <span className="ml-3 whitespace-nowrap text-xl font-bold">
+                        RetailerPOS
+                    </span>
+                )}
+            </div>
 
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                className={({ isActive }) =>
-                  `w-full flex items-center gap-3 px-3 py-3 rounded-lg text-sm transition ${
-                    isActive
-                      ? "bg-blue-600 text-white"
-                      : "text-slate-300 hover:bg-slate-800"
-                  }`
-                }
-              >
-                {Icon && <Icon size={19} />}
-                <span>{item.label}</span>
-              </NavLink>
-            );
-          })}
-        </div>
-      </nav>
+            {/* Menu Items */}
+            <nav className="flex-1 space-y-2 p-3">
+                {menuItems.map((item) => {
+                    const Icon = item.icon;
 
-      <div className="p-4 border-t border-slate-700">
-        <p className="text-sm text-slate-400">Version 1.0.0</p>
-      </div>
-    </aside>
-  );
+                    return (
+                        <NavLink
+                            key={item.path}
+                            to={item.path}
+                            title={isCollapsed ? item.title : ""}
+                            className={({ isActive }) =>
+                                `flex h-12 items-center rounded-lg transition ${
+                                    isCollapsed
+                                        ? "justify-center px-2"
+                                        : "gap-3 px-4"
+                                } ${
+                                    isActive
+                                        ? "bg-blue-600 text-white"
+                                        : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                                }`
+                            }
+                        >
+                            <Icon size={21} className="shrink-0" />
+
+                            {!isCollapsed && (
+                                <span className="whitespace-nowrap">
+                                    {item.title}
+                                </span>
+                            )}
+                        </NavLink>
+                    );
+                })}
+            </nav>
+
+            {/* Footer */}
+            <div className="border-t border-gray-700 p-4 text-center">
+                {!isCollapsed && (
+                    <p className="text-xs text-gray-400">
+                        RetailerPOS v1.0
+                    </p>
+                )}
+            </div>
+        </aside>
+    );
 }
 
 export default Sidebar;
