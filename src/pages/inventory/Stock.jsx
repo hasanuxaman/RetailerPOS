@@ -19,7 +19,7 @@ const mockStock = [
   { id: 6, sku: "SKU006", barcode: "8901234567895", name: "LG 55\" OLED TV", category: "Electronics", brand: "LG", unit: "PCS", warehouse: "Main Warehouse", qty: 12, minQty: 3, maxQty: 20, costPrice: 85000, sellPrice: 119999, status: "In Stock" },
   { id: 7, sku: "SKU007", barcode: "8901234567896", name: "Dell XPS 13 Laptop", category: "Electronics", brand: "Dell", unit: "PCS", warehouse: "Branch 2", qty: 18, minQty: 5, maxQty: 30, costPrice: 78000, sellPrice: 99999, status: "In Stock" },
   { id: 8, sku: "SKU008", barcode: "8901234567897", name: "HP LaserJet Pro", category: "Electronics", brand: "HP", unit: "PCS", warehouse: "Branch 2", qty: 6, minQty: 8, maxQty: 25, costPrice: 18000, sellPrice: 24999, status: "Low Stock" },
-  { id: 9, sku: "SKU009", barcode: "890123Nike Dri-FIT Shirt", category: "Clothing", brand: "Nike", unit: "PCS", warehouse: "Online Store", qty: 150, minQty: 20, maxQty: 200, costPrice: 800, sellPrice: 1499, status: "In Stock" },
+  { id: 9, sku: "SKU009", barcode: "8901234567898", name: "Nike Dri-FIT Shirt", category: "Clothing", brand: "Nike", unit: "PCS", warehouse: "Online Store", qty: 150, minQty: 20, maxQty: 200, costPrice: 800, sellPrice: 1499, status: "In Stock" },
   { id: 10, sku: "SKU010", barcode: "8901234567899", name: "Adidas Tracksuit", category: "Clothing", brand: "Adidas", unit: "PCS", warehouse: "Online Store", qty: 75, minQty: 15, maxQty: 100, costPrice: 2200, sellPrice: 3999, status: "In Stock" },
 ];
 
@@ -60,9 +60,9 @@ function Stock() {
   });
 
   const filteredStock = mockStock.filter(item => {
-    const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.barcode.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = (item.name || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (item.sku || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (item.barcode || "").toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = categoryFilter === "All" || item.category === categoryFilter;
     const matchesBrand = brandFilter === "All" || item.brand === brandFilter;
     const matchesWarehouse = warehouseFilter === "All" || item.warehouse === warehouseFilter;

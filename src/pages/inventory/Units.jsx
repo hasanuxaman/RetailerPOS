@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, Plus, Edit, Trash2, Eye, Scale, Ruler, Cube } from "lucide-react";
+import { Search, Plus, Edit, Trash2, Eye, Scale, Ruler, Box, Package } from "lucide-react";
 import CommonButton from "../../components/buttons/CommonButton";
 import CommonModal from "../../components/common/CommonModal";
 import InputField from "../../components/inputs/InputField";
@@ -133,7 +133,7 @@ function Units() {
         </div>
         <div className="bg-white rounded-xl p-5 shadow-sm border border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-xl bg-purple-100 text-purple-600"><Cube size={24} /></div>
+            <div className="p-3 rounded-xl bg-purple-100 text-purple-600"><Package size={24} /></div>
             <div>
               <p className="text-sm text-slate-500">Derived Units</p>
               <h2 className="text-2xl font-bold text-slate-800">{derivedUnitCount}</h2>
@@ -206,7 +206,7 @@ function Units() {
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
-                        {unit.baseUnit ? <Scale size={18} /> : <Cube size={18} />}
+                        {unit.baseUnit ? <Scale size={18} /> : <Box size={18} />}
                       </div>
                       <div>
                         <p className="font-medium text-slate-800">{unit.name}</p>
