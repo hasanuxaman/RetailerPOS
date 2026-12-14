@@ -101,16 +101,6 @@ function Sidebar({ isCollapsed }) {
             title: "Dashboard",
             path: "/dashboard",
             icon: LayoutDashboard
-        },
-        {
-            title: "Products",
-            path: "/products",
-            icon: Package
-        },
-        {
-            title: "Demo Page",
-            path: "/demo",
-            icon: FileText
         }
     ];
 
@@ -123,6 +113,7 @@ function Sidebar({ isCollapsed }) {
     ];
 
     const inventoryItems = [
+        {title: "Products",path: "/products",icon: Package},
         { title: "Stock", path: "/inventory/stock", icon: Box },
         { title: "Categories", path: "/inventory/categories", icon: Tag },
         { title: "Brands", path: "/inventory/brands", icon: Shield },

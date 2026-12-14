@@ -8,7 +8,7 @@ const API_URL = import.meta.env.VITE_API_BASE_URL;
 function Login() {
     const navigate = useNavigate();
 
-    const [loginID, setLoginID] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -20,17 +20,17 @@ function Login() {
         setLoading(true);
 
         const payload = {
-            loginID: loginID,
+            username: username,
             password: password,
-            pcName: "DESKTOP-FGKD9MI",
-            publicIP: "",
-            privateIP: "",
-            latitude: 0,
-            longitude: 0
+            // pcName: "DESKTOP-FGKD9MI",
+            // publicIP: "",
+            // privateIP: "",
+            // latitude: 0,
+            // longitude: 0
         };
 
         try {
-            const response = await fetch(`${API_URL}/User/Login`, {
+            const response = await fetch(`${API_URL}/Auth/Login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -47,29 +47,30 @@ function Login() {
                 return;
             }
 
-            if (Number(result.successLogin) === 1 && result.token) {
+            // if (Number(result.successLogin) === 1 && result.token) {
+            if ( result.token) {
                 const userInfo = {
-                    loginID: result.loginID,
-                    userID: result.userID,
-                    empID: result.empID,
-                    userName: result.userName?.trim(),
-                    departmentID: result.departmentID,
-                    departmentName: result.departmentName,
-                    designationID: result.designationID,
-                    designationName: result.designationName,
-                    roleID: result.roleID,
-                    roleName: result.roleName,
-                    companyID: result.comapanyID,
-                    companyName: result.companyName,
-                    userImage: result.userImage,
-                    userImagePath: result.userImagePath
+                    username,
+                    // userID: result.userID,
+                    // empID: result.empID,
+                    // userName: result.userName?.trim(),
+                    // departmentID: result.departmentID,
+                    // departmentName: result.departmentName,
+                    // designationID: result.designationID,
+                    // designationName: result.designationName,
+                    // roleID: result.roleID,
+                    // roleName: result.roleName,
+                    // companyID: result.comapanyID,
+                    // companyName: result.companyName,
+                    // userImage: result.userImage,
+                    // userImagePath: result.userImagePath
                 };
 
                 sessionStorage.setItem("accessToken", result.token);
                 sessionStorage.setItem("user", JSON.stringify(userInfo));
 
                 console.log("Token Saved:", !!sessionStorage.getItem("accessToken"));
-                console.log("User Saved:", !!sessionStorage.getItem("user"));
+                // console.log("message :", !!sessionStorage.getItem("username"));
 
                 navigate("/dashboard", { replace: true });
             } else {
@@ -131,8 +132,8 @@ function Login() {
                                     <Mail size={18} className="text-slate-400" />
                                     <input
                                         type="text"
-                                        value={loginID}
-                                        onChange={(e) => setLoginID(e.target.value)}
+                                        value={username}
+                                        onChange={(e) => setUsername(e.target.value)}
                                         placeholder="Enter your Login ID"
                                         required
                                         className="w-full p-3 outline-none"
